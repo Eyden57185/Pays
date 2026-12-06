@@ -157,9 +157,24 @@
       cursor: default;
     }
     .flag-cell {
-      font-size: 1.55rem;
-      width: 56px;
+      width: 64px;
       text-align: center;
+    }
+    .flag-img {
+      width: 32px;
+      height: 22px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      vertical-align: middle;
+      display: inline-block;
+    }
+    .modal-flag-img {
+      width: 52px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
     .badge {
       display: inline-block;
@@ -362,7 +377,7 @@
     <div class="modal">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <span class="modal-flag" id="modalFlag">🏳️</span>
+          <span class="modal-flag" id="modalFlag"></span>
           <div>
             <h2 class="modal-title" id="modalTitle">Nom du pays</h2>
             <span class="badge" id="modalBadge">Statut</span>
@@ -442,7 +457,7 @@
     function openCountryModal(item) {
       if (!item) return;
       selectedCountry = item;
-      document.getElementById('modalFlag').textContent = item.flag;
+      document.getElementById('modalFlag').innerHTML = `<img class="modal-flag-img" src="https://flagcdn.com/w80/${item.iso.toLowerCase()}.png" alt="${item.name}" onerror="this.replaceWith(document.createTextNode('${item.flag}'))">`;
       document.getElementById('modalTitle').textContent = item.name;
       const badge = document.getElementById('modalBadge');
       badge.textContent = item.status;
@@ -499,7 +514,7 @@
       tbody.innerHTML = rows.map(item => `
         <tr data-id="${item.id}">
           <td>${item.id}</td>
-          <td class="flag-cell" title="Cliquer pour copier l'émoji" data-copy-flag="${item.flag}">${item.flag}</td>
+          <td class="flag-cell" title="Cliquer pour copier l'émoji (${item.flag})" data-copy-flag="${item.flag}"><img class="flag-img" src="https://flagcdn.com/w40/${item.iso.toLowerCase()}.png" alt="${item.iso}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${item.flag}'))"></td>
           <td><button type="button" class="copy-chip" title="Cliquer pour copier le code ISO" data-copy-iso="${item.iso}">${item.iso}</button></td>
           <td><strong>${item.name}</strong></td>
           <td><span class="badge ${item.is_sovereign ? 'badge-sovereign' : 'badge-territory'}">${item.status}</span></td>
